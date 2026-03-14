@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment Successful</title>
+
+<style>
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(135deg, #ae3f71, #ac5b3e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.receipt {
+  background: white;
+  padding: 30px;
+  width: 450px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.receipt h2 {
+  text-align: center;
+  color: #28a745;
+}
+
+.receipt p {
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.success {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="receipt">
+  <h2>✅ Payment Successful</h2>
+  <div class="success">Thank you for booking with us!</div>
+
+  <p><b>Name:</b> <span id="name"></span></p>
+  <p><b>Email:</b> <span id="email"></span></p>
+  <p><b>Mobile:</b> <span id="mobile"></span></p>
+  <p><b>Journey Date:</b> <span id="date"></span></p>
+  <p><b>Payment Method:</b> <span id="method"></span></p>
+  <p><b>Total Paid:</b> ₹ <span id="price"></span></p>
+
+  <button onclick="location.href='dashboard.html'">
+    Go to Dashboard
+  </button>
+</div>
+
+<script>
+document.getElementById("name").innerText = localStorage.getItem("pay_name");
+document.getElementById("email").innerText = localStorage.getItem("pay_email");
+document.getElementById("mobile").innerText = localStorage.getItem("pay_mobile");
+document.getElementById("date").innerText = localStorage.getItem("pay_date");
+document.getElementById("method").innerText = localStorage.getItem("pay_method");
+document.getElementById("price").innerText = localStorage.getItem("price");
+</script>
+
+</body>
+</html>

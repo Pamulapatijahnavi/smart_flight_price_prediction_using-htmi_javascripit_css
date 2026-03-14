@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Flight Price Prediction</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1525396524423-64f7b55f5b33?q=80&w=2030&auto=format&fit=crop')
+        no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(255,255,255,0.93);
+      padding: 28px;
+      width: 420px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 10px;
+      display: block;
+      text-align: left;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 9px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .dashboard-btn {
+      background: #00bfa6;
+    }
+
+    .dashboard-btn:hover {
+      background: #009e88;
+    }
+
+    .pay-btn {
+      background: #28a745;
+      display: none;
+    }
+
+    .price-box {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #222;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <h2>✈ Smart Flight Price Prediction</h2>
+
+  <label>Airline</label>
+  <input type="text" id="airline" placeholder="IndiGo, Air India">
+
+  <label>Source City</label>
+  <select id="source">
+    <option>Delhi</option>
+    <option>Mumbai</option>
+    <option>Bangalore</option>
+    <option>Hyderabad</option>
+    <option>Chennai</option>
+  </select>
+
+  <label>Destination City</label>
+  <select id="destination">
+    <option>Delhi</option>
+    <option>Mumbai</option>
+    <option>Bangalore</option>
+    <option>Hyderabad</option>
+    <option>Chennai</option>
+  </select>
+
+  <label>Class</label>
+  <select id="flightClass">
+    <option value="Economy">Economy</option>
+    <option value="Business">Business</option>
+  </select>
+
+  <label>Duration (hours)</label>
+  <input type="number" id="duration" placeholder="Eg: 2.5">
+
+  <label>Days Left for Journey</label>
+  <input type="number" id="daysLeft" placeholder="Eg: 20">
+
+  <button onclick="predictPrice()">Predict Price</button>
+
+  <div class="price-box" id="priceBox">
+    Estimated Price: ₹ <span id="priceValue"></span>
+  </div>
+
+  <button class="pay-btn" id="payBtn" onclick="goToInvoice()">
+    Pay Now
+  </button>
+
+  <button class="dashboard-btn" onclick="goToDashboard()">
+    View Analytics Dashboard
+  </button>
+</div>
+
+<script>
+function predictPrice() {
+  const duration = Number(document.getElementById("duration").value);
+  const daysLeft = Number(document.getElementById("daysLeft").value);
+  const flightClass = document.getElementById("flightClass").value;
+
+  if (!duration || !daysLeft) {
+    alert("Please enter valid duration and days left");
+    return;
+  }
+
+  let price = 3000 + duration * 500 + (30 - daysLeft) * 100;
+  if (flightClass === "Business") price *= 2;
+
+  price = Math.round(price);
+
+  document.getElementById("priceValue").innerText = price;
+  document.getElementById("priceBox").style.display = "block";
+  document.getElementById("payBtn").style.display = "block";
+
+  // Store for invoice
+  localStorage.setItem("price", price);
+}
+
+function goToInvoice() {
+  window.location.href = "invoice.html";
+}
+
+function goToDashboard() {
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

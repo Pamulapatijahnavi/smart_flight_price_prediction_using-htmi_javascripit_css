@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Flight Analytics Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #2d9ece, #3fc4ae, #c4688a);
+  color: #ffffff;
+}
+
+header {
+  padding: 35px;
+  text-align: center;
+}
+
+header h1 {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.upload {
+  margin-top: 15px;
+}
+
+.upload input {
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.filename {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.back-btn {
+  margin-top: 15px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #00ffd5;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+main {
+  padding: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.chart-section {
+  margin-bottom: 60px;
+}
+
+.chart-section h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+canvas {
+  width: 100% !important;
+  max-height: 420px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>✈ Smart Flight Analytics Dashboard</h1>
+  <p>Upload dataset to compare price, duration & destination</p>
+
+  <div class="upload">
+    <input type="file" id="fileInput" accept=".csv">
+    <div class="filename" id="fileName"></div>
+  </div>
+
+  <button class="back-btn" onclick="goBack()">⬅ Back to Flight Prediction</button>
+</header>
+
+<main>
+
+  <div class="chart-section">
+    <h2>📉 Price Trend (Days Left vs Price)</h2>
+    <canvas id="priceTrend"></canvas>
+  </div>
+
+  <div class="chart-section">
+    <h2>💰 Cheapest Destination (Average Price)</h2>
+    <canvas id="cheapestDestination"></canvas>
+  </div>
+
+  <div class="chart-section">
+    <h2>⏱ Duration vs Price (Time Saving Flights)</h2>
+    <canvas id="timeVsPrice"></canvas>
+  </div>
+
+  <div class="chart-section">
+    <h2>🌍 Destination Preference</h2>
+    <canvas id="destinationPie"></canvas>
+  </div>
+
+</main>
+
+<footer>
+  Smart Flight Booking & Ticket Management System – ML & Data Science Project
+</footer>
+
+<script>
+function goBack() {
+  window.location.href = "flight.html";
+}
+
+document.getElementById("fileInput").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  document.getElementById("fileName").innerText = "Dataset Loaded: " + file.name;
+
+  const reader = new FileReader();
+  reader.onload = () => processCSV(reader.result);
+  reader.readAsText(file);
+});
+
+function processCSV(csv) {
+  const rows = csv.trim().split("\n");
+  const headers = rows[0].split(",");
+
+  const data = rows.slice(1).map(row => {
+    const values = row.split(",");
+    let obj = {};
+    headers.forEach((h, i) => obj[h.trim()] = values[i].trim());
+    return obj;
+  });
+
+  visualizeData(data);
+}
+
+function visualizeData(data) {
+
+  // Days vs Price
+  new Chart(priceTrend, {
+    type: 'line',
+    data: {
+      labels: data.map(d => d.days_left),
+      datasets: [{
+        label: "Price (₹)",
+        data: data.map(d => Number(d.price)),
+        borderColor: "#00ffd5",
+        tension: 0.4
+      }]
+    }
+  });
+
+  // Cheapest destination
+  const destMap = {};
+  data.forEach(d => {
+    destMap[d.destination_city] = destMap[d.destination_city] || [];
+    destMap[d.destination_city].push(Number(d.price));
+  });
+
+  new Chart(cheapestDestination, {
+    type: 'bar',
+    data: {
+      labels: Object.keys(destMap),
+      datasets: [{
+        label: "Average Price (₹)",
+        data: Object.values(destMap).map(arr => arr.reduce((a,b)=>a+b)/arr.length),
+        backgroundColor: "#ffd166"
+      }]
+    }
+  });
+
+  // Duration vs price
+  new Chart(timeVsPrice, {
+    type: 'scatter',
+    data: {
+      datasets: [{
+        label: "Flights",
+        data: data.map(d => ({ x: Number(d.duration), y: Number(d.price) })),
+        backgroundColor: "#ef476f"
+      }]
+    },
+    options: {
+      scales: {
+        x: { title: { display: true, text: "Duration (hrs)" } },
+        y: { title: { display: true, text: "Price (₹)" } }
+      }
+    }
+  });
+
+  // Destination preference
+  const destCount = {};
+  data.forEach(d => {
+    destCount[d.destination_city] = (destCount[d.destination_city] || 0) + 1;
+  });
+
+  new Chart(destinationPie, {
+    type: 'pie',
+    data: {
+      labels: Object.keys(destCount),
+      datasets: [{
+        data: Object.values(destCount),
+        backgroundColor: ["#06d6a0","#118ab2","#ffd166","#ef476f","#9b5de5"]
+      }]
+    }
+  });
+}
+</script>
+
+</body>
+</html>

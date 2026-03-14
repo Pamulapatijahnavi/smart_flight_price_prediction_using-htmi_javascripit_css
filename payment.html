@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UPI Payment</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #e0f7fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.pay {
+  background: white;
+  padding: 30px;
+  width: 350px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="pay">
+<h2>UPI Payment</h2>
+<p>Amount: ₹<span id="amt"></span></p>
+
+<button onclick="payUPI()">Pay Now</button>
+</div>
+
+<script>
+let amount = localStorage.getItem("price") || 3500;
+document.getElementById("amt").innerText = amount;
+
+function payUPI(){
+  let upi = "yourupi@bank";
+  let url = `upi://pay?pa=${upi}&pn=SmartFlight&am=${amount}&cu=INR`;
+  window.location.href = url;
+}
+</script>
+
+</body>
+</html>
+

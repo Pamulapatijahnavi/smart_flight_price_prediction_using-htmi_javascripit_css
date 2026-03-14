@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flight Booking Invoice</title>
+
+<style>
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(135deg, #1d2671, #c33764);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.invoice {
+  background: white;
+  padding: 25px;
+  width: 420px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.invoice h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+  margin-top: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.total {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.payment-options button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+}
+
+.upi { background: #6f42c1; }
+.card { background: #28a745; }
+.netbanking { background: #fd7e14; }
+
+.back-btn {
+  background: #007bff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="invoice">
+  <h2>✈ Flight Booking Invoice</h2>
+
+  <label>Full Name</label>
+  <input type="text" id="name">
+
+  <label>Email</label>
+  <input type="email" id="email">
+
+  <label>Mobile Number</label>
+  <input type="text" id="mobile">
+
+  <label>Journey Date</label>
+  <input type="date" id="date">
+
+  <div class="total">
+    Total Amount: ₹ <span id="amount"></span>
+  </div>
+
+  <div class="payment-options">
+    <button class="upi" onclick="proceedPayment('UPI')">Pay via UPI</button>
+    <button class="card" onclick="proceedPayment('Card')">Pay via Card</button>
+    <button class="netbanking" onclick="proceedPayment('Net Banking')">Pay via Net Banking</button>
+  </div>
+
+  <button class="back-btn" onclick="location.href='dashboard.html'">
+    Back to Dashboard
+  </button>
+</div>
+
+<script>
+document.getElementById("amount").innerText =
+  localStorage.getItem("price") || "0";
+
+function proceedPayment(method) {
+  const name = nameInput.value;
+  const email = emailInput.value;
+  const mobile = mobileInput.value;
+  const date = dateInput.value;
+
+  if (!name || !email || !mobile || !date) {
+    alert("Please fill all details");
+    return;
+  }
+
+  // Save data for payment success page
+  localStorage.setItem("pay_name", name);
+  localStorage.setItem("pay_email", email);
+  localStorage.setItem("pay_mobile", mobile);
+  localStorage.setItem("pay_date", date);
+  localStorage.setItem("pay_method", method);
+
+  window.location.href = "payment-success.html";
+}
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const mobileInput = document.getElementById("mobile");
+const dateInput = document.getElementById("date");
+</script>
+
+</body>
+</html>
